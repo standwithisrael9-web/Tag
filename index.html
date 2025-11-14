@@ -1,0 +1,320 @@
+<!doctype html>
+
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>EarnPlay — Watch & Play to Earn</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <meta name="description" content="Watch short clips and play mini-games to earn real USD (demo). Clean, attractive homepage ready for Netlify." />
+  <style>
+    :root{--bg:#0f1724;--card:#0b1220;--muted:#9aa4b2;--accent:#6ee7b7;--accent-2:#60a5fa}
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:'Inter',system-ui,Segoe UI,Roboto,'Helvetica Neue',Arial;color:#e6eef6;background:linear-gradient(180deg,#071126 0%, #081124 35%, #071224 100%)}
+    a{color:var(--accent-2);text-decoration:none}
+    .container{max-width:1100px;margin:36px auto;padding:0 20px}header{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:52px;height:52px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:flex;align-items:center;justify-content:center;font-weight:800;color:#052226}
+.brand h1{margin:0;font-size:20px}
+nav{display:flex;gap:14px;align-items:center}
+.btn{background:transparent;border:1px solid rgba(255,255,255,0.06);padding:8px 12px;border-radius:10px;color:#dff3ff;font-weight:600;cursor:pointer}
+.btn.primary{background:linear-gradient(90deg,var(--accent),var(--accent-2));border:none;color:#042124}
+
+.hero{display:grid;grid-template-columns:1fr 380px;gap:24px;align-items:center}
+.card{background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01));border-radius:16px;padding:18px;box-shadow:0 6px 20px rgba(2,6,23,0.6);border:1px solid rgba(255,255,255,0.03)}
+.hero h2{margin:0 0 8px 0;font-size:28px}
+.hero p{color:var(--muted);margin:0 0 14px}
+.stats{display:flex;gap:12px;margin-top:12px}
+.stat{background:rgba(255,255,255,0.02);padding:10px 12px;border-radius:12px;text-align:center}
+.stat b{display:block;font-size:18px}
+
+/* Video + Games area */
+.grid-2{display:grid;grid-template-columns:1fr 320px;gap:18px;margin-top:20px}
+.video-list{display:flex;flex-direction:column;gap:12px}
+.video-item{display:flex;gap:12px;align-items:center;padding:10px;border-radius:12px;background:linear-gradient(180deg,rgba(255,255,255,0.01),transparent)}
+.thumb{width:120px;height:68px;border-radius:8px;background:#071428;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:12px}
+.video-meta{flex:1}
+.small{font-size:13px;color:var(--muted)}
+
+.player{margin-top:12px}
+video{width:100%;border-radius:12px;background:#000}
+
+.right-column{display:flex;flex-direction:column;gap:12px}
+.wallet{display:flex;align-items:center;justify-content:space-between}
+.wallet .balance{font-size:20px;font-weight:700}
+.tasks{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+.task{padding:10px;border-radius:10px;background:rgba(255,255,255,0.01);display:flex;justify-content:space-between;align-items:center}
+
+/* mini-games */
+.games{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.game{padding:12px;border-radius:12px;background:linear-gradient(180deg,rgba(255,255,255,0.01),transparent)}
+
+footer{margin-top:28px;padding:18px;border-radius:12px;text-align:center;color:var(--muted)}
+
+@media (max-width:920px){.hero{grid-template-columns:1fr} .grid-2{grid-template-columns:1fr} .right-column{order:2}}
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">EP</div>
+        <div>
+          <h1>EarnPlay</h1>
+          <div style="font-size:12px;color:var(--muted)">Watch • Play • Earn (demo)</div>
+        </div>
+      </div>
+      <nav>
+        <button class="btn">How it works</button>
+        <button class="btn">Games</button>
+        <button class="btn">Leaderboard</button>
+        <button class="btn primary" id="signupBtn">Sign up — it's free</button>
+      </nav>
+    </header><section class="hero card">
+  <div>
+    <h2>Watch short videos & play mini-games to earn dollars</h2>
+    <p>Complete watch tasks and quick skill games to collect USD rewards. This is a demo homepage — integrate payout & identity checks later before real payouts.</p>
+    <div class="stats">
+      <div class="stat"><b id="totalUsers">1,292</b><small class="small">Active users</small></div>
+      <div class="stat"><b>$<span id="totalPaid">8,420</span></b><small class="small">Paid out</small></div>
+      <div class="stat"><b>12</b><small class="small">Mini-games</small></div>
+    </div>
+
+    <div class="grid-2">
+      <div>
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div style="font-weight:700">Recommended videos</div>
+            <div class="small">Earn for watching</div>
+          </div>
+
+          <div class="video-list" id="videoList">
+            <!-- JS will populate videos -->
+          </div>
+
+          <div class="player card" id="playerCard" style="margin-top:12px;display:none">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <div><strong id="playerTitle">Video title</strong><div class="small">Reward: $<span id="playerReward">0.20</span></div></div>
+              <div><button class="btn" id="claimBtn">Claim</button></div>
+            </div>
+            <div style="margin-top:10px">
+              <video id="mainVideo" controls poster="" preload="none">
+                <source src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+              </video>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="card" style="margin-top:12px">
+          <h3 style="margin:0 0 8px 0">How it works</h3>
+          <ol style="color:var(--muted);margin:0 0 8px 18px;padding:0">
+            <li>Watch a short video — finish to earn the reward.</li>
+            <li>Play quick mini-games — win to earn bonuses.</li>
+            <li>Withdraw after identity & payout setup (demo: uses local balance).</li>
+          </ol>
+          <div class="small">Note: This page demonstrates the UX and client-side flow. Implement server-side validation, KYC, anti-fraud, and secure payout integrations before real-money payouts.</div>
+        </div>
+      </div>
+
+      <aside class="right-column">
+        <div class="card wallet">
+          <div>
+            <div class="small">Your wallet balance</div>
+            <div class="balance">$<span id="balance">0.00</span></div>
+          </div>
+          <div>
+            <button class="btn" id="addDemo">+ Demo $5</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div style="font-weight:700">Quick tasks</div>
+            <div class="small">Earn fast</div>
+          </div>
+          <div class="tasks" id="tasksList">
+            <!-- tasks populated by JS -->
+          </div>
+        </div>
+
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+            <div style="font-weight:700">Mini-games</div>
+            <div class="small">Skill & speed</div>
+          </div>
+          <div class="games">
+            <div class="game">
+              <h4 style="margin:4px 0">Clicker — tap to earn</h4>
+              <div class="small">Each click gives $0.05 (demo). Cooldown applies.</div>
+              <div style="margin-top:8px;display:flex;gap:8px;align-items:center">
+                <button class="btn primary" id="clickEarn">Click (+$0.05)</button>
+                <div id="clickCooldown" class="small">Ready</div>
+              </div>
+            </div>
+
+            <div class="game">
+              <h4 style="margin:4px 0">Reaction — be fast</h4>
+              <div class="small">Press when the box turns green. Faster = bigger reward.</div>
+              <div style="margin-top:8px">
+                <div id="reactionBox" style="width:100%;height:46px;border-radius:8px;background:#072034;display:flex;align-items:center;justify-content:center;cursor:pointer">Wait...</div>
+                <div style="display:flex;gap:8px;margin-top:8px">
+                  <button class="btn" id="startReaction">Start</button>
+                  <div class="small">Last reward: $<span id="reactionLast">0.00</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </aside>
+    </div>
+  </div>
+
+  <aside style="padding-left:18px">
+    <div class="card" style="text-align:center">
+      <h3 style="margin:0">Ready to cash out?</h3>
+      <p class="small">Setup payout methods and identity verification when you're ready to withdraw real money.</p>
+      <button class="btn primary" id="withdrawBtn">Withdraw</button>
+    </div>
+  </aside>
+</section>
+
+<footer class="card">
+  <div><strong>EarnPlay — Demo</strong> &nbsp;•&nbsp; Built with a simple HTML prototype. Make sure to add server-side accounting, fraud protection, and legal compliance before accepting users or money.</div>
+</footer>
+
+  </div>  <script>
+    // -------------------- Demo data + utils --------------------
+    const videos = [
+      {id:1,title:'Quick Tech Tips — 45s',thumb:'',src:'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4',reward:0.20},
+      {id:2,title:'Speed Coding Demo — 60s',thumb:'',src:'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4',reward:0.30},
+      {id:3,title:'Top 5 Mobile Games — 50s',thumb:'',src:'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4',reward:0.25}
+    ];
+
+    // simple local wallet persistence (demo only)
+    function getBalance(){return parseFloat(localStorage.getItem('earnplay_balance')||'0')}
+    function setBalance(v){localStorage.setItem('earnplay_balance',v.toFixed(2))}
+    function addBalance(amount){const b=getBalance();setBalance(b+amount);updateBalanceDisplay();}
+
+    function updateBalanceDisplay(){document.getElementById('balance').textContent=getBalance().toFixed(2)}
+
+    // populate video list
+    const videoList = document.getElementById('videoList');
+    videos.forEach(v=>{
+      const el = document.createElement('div'); el.className='video-item';
+      el.innerHTML = `
+        <div class="thumb">VIDEO</div>
+        <div class="video-meta">
+          <div style="font-weight:700">${v.title}</div>
+          <div class="small">Reward: $${v.reward.toFixed(2)}</div>
+        </div>
+        <div><button class="btn" data-id="${v.id}">Watch</button></div>
+      `;
+      videoList.appendChild(el);
+    });
+
+    // handle watch clicks
+    videoList.addEventListener('click', e=>{
+      if(e.target.matches('button')){
+        const id = Number(e.target.dataset.id);
+        startWatch(id);
+      }
+    });
+
+    const playerCard = document.getElementById('playerCard');
+    const mainVideo = document.getElementById('mainVideo');
+    const playerTitle = document.getElementById('playerTitle');
+    const playerReward = document.getElementById('playerReward');
+    const claimBtn = document.getElementById('claimBtn');
+
+    let currentVideo = null;
+    function startWatch(id){
+      const v = videos.find(x=>x.id===id); if(!v) return;
+      currentVideo = v;
+      playerCard.style.display='block';
+      playerTitle.textContent = v.title;
+      playerReward.textContent = v.reward.toFixed(2);
+      mainVideo.src = v.src;
+      mainVideo.currentTime = 0;
+      claimBtn.disabled = true; claimBtn.textContent='Claim (watch to enable)';
+
+      // enable claim when video ends
+      mainVideo.onended = ()=>{ claimBtn.disabled=false; claimBtn.textContent='Claim reward' };
+      mainVideo.play().catch(()=>{});
+    }
+
+    claimBtn.addEventListener('click', ()=>{
+      if(!currentVideo) return;
+      if(claimBtn.disabled) return alert('Finish watching the video to claim the reward.');
+      addBalance(currentVideo.reward);
+      alert(`You earned $${currentVideo.reward.toFixed(2)}!`);
+      // mark as watched in UI (demo)
+      currentVideo=null; playerCard.style.display='none';
+    });
+
+    // tasks
+    const tasks = [
+      {id:'t1',label:'Watch 3 videos',reward:0.50,completed:false},
+      {id:'t2',label:'Play reaction 1x',reward:0.20,completed:false}
+    ];
+    function renderTasks(){
+      const container = document.getElementById('tasksList'); container.innerHTML='';
+      tasks.forEach(t=>{
+        const d=document.createElement('div'); d.className='task';
+        d.innerHTML = `<div><div style="font-weight:600">${t.label}</div><div class="small">Reward $${t.reward.toFixed(2)}</div></div><div><button class="btn" data-task="${t.id}">${t.completed?'Done':'Claim'}</button></div>`;
+        container.appendChild(d);
+      });
+    }
+    document.getElementById('tasksList').addEventListener('click', e=>{
+      const id = e.target.dataset.task; if(!id) return;
+      const t = tasks.find(x=>x.id===id); if(!t) return;
+      if(!t.completed){ addBalance(t.reward); t.completed=true; renderTasks(); alert('Task reward added to your balance (demo)'); }
+    });
+
+    // clicker game
+    let clickCooldown = false;
+    document.getElementById('clickEarn').addEventListener('click', ()=>{
+      if(clickCooldown) return; addBalance(0.05); clickCooldown=true; document.getElementById('clickCooldown').textContent='Cooldown...';
+      setTimeout(()=>{clickCooldown=false;document.getElementById('clickCooldown').textContent='Ready'},1000);
+    });
+
+    // reaction game
+    let reactionTimeout=null, reactionStart=0;
+    const reactionBox = document.getElementById('reactionBox');
+    document.getElementById('startReaction').addEventListener('click', ()=>{
+      reactionBox.textContent='Get ready...'; reactionBox.style.background='#072034';
+      const wait = 800 + Math.random()*2200;
+      reactionTimeout = setTimeout(()=>{ reactionStart = performance.now(); reactionBox.style.background='linear-gradient(90deg,var(--accent),var(--accent-2))'; reactionBox.textContent='CLICK!'; }, wait);
+    });
+    reactionBox.addEventListener('click', ()=>{
+      if(reactionStart===0){ // too early
+        clearTimeout(reactionTimeout); reactionStart=0; reactionBox.textContent='Too early — try again'; setTimeout(()=>reactionBox.textContent='Wait...',800); return;
+      }
+      const elapsed = performance.now()-reactionStart; reactionStart=0; reactionBox.style.background='#072034';
+      // reward formula: faster -> bigger. min 0.05, max 0.50
+      let reward = Math.max(0.05, Math.min(0.5, (600 - elapsed)/600 * 0.5));
+      reward = Math.round(reward*100)/100;
+      addBalance(reward); document.getElementById('reactionLast').textContent=reward.toFixed(2);
+      alert(`Reaction reward: $${reward.toFixed(2)}`);
+    });
+
+    // demo buttons
+    document.getElementById('addDemo').addEventListener('click', ()=>{ addBalance(5); alert('Added $5 demo balance (local only)'); });
+    document.getElementById('withdrawBtn').addEventListener('click', ()=>{ alert('Withdraw flow not implemented in demo. Add payout provider and KYC in production.'); });
+
+    // signup btn (demo)
+    document.getElementById('signupBtn').addEventListener('click', ()=>{ alert('Signup flow not implemented in demo. This is a static prototype.'); });
+
+    // initialize
+    (function init(){ if(!localStorage.getItem('earnplay_balance')) setBalance(0); updateBalanceDisplay(); renderTasks();
+      // expose total users and paid (demo randomize)
+      document.getElementById('totalUsers').textContent = 1292 + Math.floor(Math.random()*120);
+      document.getElementById('totalPaid').textContent = (8420 + Math.floor(Math.random()*800)).toFixed(0);
+    })();
+  </script></body>
+</html>
